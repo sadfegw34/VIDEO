@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Video Studio</title>
+<title>Video Studio - VER10.1</title>
 
 <style>
 *{box-sizing:border-box}
@@ -18,12 +18,14 @@ header{display:flex;align-items:center;padding:14px 16px;gap:8px}
 .categories{display:flex;gap:15px;padding:7px 14px 13px;overflow-x:auto;scrollbar-width:none}
 .categories button{white-space:nowrap;font-size:15px;padding:10px 8px;font-weight:600}
 .categories .selected{background:#303432;color:#d4eddf;border-radius:24px;padding:10px 20px}
+
 #featured{display:flex;gap:4px;padding:0 4px 18px}
 .feature{width:50%;aspect-ratio:2/3;position:relative;overflow:hidden;border-radius:14px;background:#222;padding:0}
 .feature img{width:100%;height:100%;object-fit:cover}
 .feature::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000d)}
 .featureTitle{position:absolute;bottom:12px;left:10px;right:10px;font-size:14px;font-weight:600;line-height:1.5;text-align:left;z-index:1}
-#player{width:100%;aspect-ratio:16/9;min-height:200px;border:0;display:block;background:#000}
+
+#player{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:#000}
 #player:not([src]){display:none}
 #results{padding-bottom:145px}
 .item{margin-bottom:14px;background:#191919}
@@ -37,11 +39,53 @@ header{display:flex;align-items:center;padding:14px 16px;gap:8px}
 .actions{margin-left:auto;display:flex;gap:9px}
 .actions button{padding:4px}
 .actions svg{width:21px;height:21px}
-nav{position:fixed;bottom:0;left:0;width:100%;height:57px;background:#111;border-top:1px solid #272727;display:flex;align-items:center;justify-content:space-around;z-index:100}
-nav button{padding:12px}
-nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
-#profile{width:30px;height:30px;border-radius:50%;object-fit:cover}
-.profileInitial{width:30px;height:30px;border-radius:50%;background:#354f43;display:flex;align-items:center;justify-content:center;font-weight:bold}
+
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:57px;
+ background:#111;
+ border-top:1px solid #272727;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ align-items:center;
+ z-index:100;
+}
+
+nav button{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:12px 0;
+}
+
+nav svg{
+ width:27px;
+ height:27px;
+ stroke:#eee;
+ fill:none;
+ stroke-width:1.8;
+}
+
+#profile{
+ width:30px;
+ height:30px;
+ border-radius:50%;
+ object-fit:cover;
+}
+
+.profileInitial{
+ width:30px;
+ height:30px;
+ border-radius:50%;
+ background:#354f43;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-weight:bold;
+}
 
 #camera{
  position:fixed;
@@ -105,7 +149,6 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
 }
 
 #camera.hidden #previewBox{
- visibility:visible;
  background:transparent;
  pointer-events:auto;
 }
@@ -132,24 +175,10 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
  padding:8px 14px;
 }
 
-#message:empty{
- display:none;
-}
-
-#panel{
- display:none;
- padding:15px;
- background:#1c1c1c;
-}
-
-#panel.open{
- display:block;
-}
-
-#panel input{
- max-width:100%;
- color:#eee;
-}
+#message:empty{display:none}
+#panel{display:none;padding:15px;background:#1c1c1c}
+#panel.open{display:block}
+#panel input{max-width:100%;color:#eee}
 </style>
 </head>
 
@@ -168,7 +197,7 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
    </svg>
   </button>
 
-  <button onclick="showSaved()" aria-label="저장한 영상">
+  <button onclick="showSaved()" aria-label="보관함">
    <svg class="icon" viewBox="0 0 24 24">
     <path d="M6 3H18V21L12 17L6 21Z"/>
    </svg>
@@ -178,18 +207,11 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
 </header>
 
 <div class="categories">
-
- <button class="selected"
- onclick="selectCategory('전체',this)">홈</button>
-
+ <button class="selected" onclick="selectCategory('전체',this)">홈</button>
  <button onclick="selectCategory('요리',this)">요리</button>
-
  <button onclick="selectCategory('예능',this)">예능</button>
-
  <button onclick="selectCategory('뉴스',this)">뉴스</button>
-
  <button onclick="showSaved()">보관함</button>
-
 </div>
 
 <div id="panel">
@@ -211,7 +233,7 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
 
  <button onclick="goHome()" aria-label="홈">
   <svg viewBox="0 0 24 24">
-   <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
+   <path fill="#eee" d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
   </svg>
  </button>
 
@@ -251,7 +273,6 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
     stroke-width="1.8">
 
     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-
     <circle cx="12" cy="12" r="3"/>
 
     <path id="eyeSlash"
@@ -259,7 +280,6 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
      style="display:none"/>
 
    </svg>
-
   </button>
 
   <button id="record"
@@ -268,7 +288,6 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
    onclick="toggleRecord()">
 
    <svg viewBox="0 0 20 20">
-
     <circle id="recordCircle"
      cx="10" cy="10" r="7"
      fill="#ff3030"/>
@@ -277,18 +296,15 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
      x="4" y="4" width="12" height="12"
      fill="#ff3030"
      style="display:none"/>
-
    </svg>
 
   </button>
-
  </div>
 
  <div id="previewBox">
 
   <video id="preview"
-   autoplay muted playsinline>
-  </video>
+   autoplay muted playsinline></video>
 
   <button id="cameraStart"
    onclick="enableCamera()"
@@ -306,75 +322,29 @@ nav svg{width:25px;height:25px;stroke:#eee;fill:none;stroke-width:1.8}
     <path d="M16 10L22 6V18L16 14"/>
 
    </svg>
-
   </button>
 
  </div>
-
 </div>
 
 <script>
-
 const $=id=>document.getElementById(id);
 
 const videos=[
- {id:"xPGd0nKbZBo",
- title:"겨울에 해먹기 좋은 집밥 요리 5가지",
- channel:"Jungmi Kitchen",
- views:"4.7만",
- date:"2026-12-11",
- category:"요리"},
-
- {id:"AUFzzwv8gDc",
- title:"연말 홈파티 배추 요리",
- channel:"메리니즈부엌",
- views:"9.9천",
- date:"2026-12-11",
- category:"요리"},
-
- {id:"Bd6i7QKoz0k",
- title:"청담동 요리 선생님의 김장 비법",
- channel:"살롱드쿡",
- views:"20만",
- date:"2026-11-12",
- category:"요리"},
-
- {id:"z9faI88kA_0",
- title:"놀면 뭐하니? 서울가요제 본선",
- channel:"놀면 뭐하니?",
- views:"31만",
- date:"2026-12-11",
- category:"예능"},
-
- {id:"7gh1coRL9u0",
- title:"KBS 특집 뉴스광장",
- channel:"KBS",
- views:"",
- date:"2026-12-19",
- category:"뉴스"},
-
- {id:"TFcNckg-1bQ",
- title:"백종원의 고추장찌개",
- channel:"백종원",
- views:"21만",
- date:"2026-08-31",
- category:"요리"},
-
- {id:"PszR5oVUs_Y",
- title:"냉장고를 부탁해 손종원의 달걀 요리",
- channel:"JTBC Life",
- views:"27만",
- date:"2026-07-28",
- category:"예능"}
+ {id:"xPGd0nKbZBo",title:"겨울에 해먹기 좋은 집밥 요리 5가지",channel:"Jungmi Kitchen",views:"4.7만",date:"2026-12-11",category:"요리"},
+ {id:"AUFzzwv8gDc",title:"연말 홈파티 배추 요리",channel:"메리니즈부엌",views:"9.9천",date:"2026-12-11",category:"요리"},
+ {id:"Bd6i7QKoz0k",title:"청담동 요리 선생님의 김장 비법",channel:"살롱드쿡",views:"20만",date:"2026-11-12",category:"요리"},
+ {id:"z9faI88kA_0",title:"놀면 뭐하니? 서울가요제 본선",channel:"놀면 뭐하니?",views:"31만",date:"2026-12-11",category:"예능"},
+ {id:"7gh1coRL9u0",title:"KBS 특집 뉴스광장",channel:"KBS",views:"",date:"2026-12-19",category:"뉴스"},
+ {id:"TFcNckg-1bQ",title:"백종원의 고추장찌개",channel:"백종원",views:"21만",date:"2026-08-31",category:"요리"},
+ {id:"PszR5oVUs_Y",title:"냉장고를 부탁해 손종원의 달걀 요리",channel:"JTBC Life",views:"27만",date:"2026-07-28",category:"예능"}
 ];
 
 let category="전체";
 let saved=[];
 
 try{
- saved=JSON.parse(
-  localStorage.getItem("savedVideos")||"[]"
- );
+ saved=JSON.parse(localStorage.getItem("savedVideos")||"[]");
 }catch(e){}
 
 let stream=null;
@@ -389,65 +359,43 @@ function message(text){
 }
 
 function shuffle(list){
-
  const copy=[...list];
-
  for(let i=copy.length-1;i>0;i--){
-
   const j=Math.floor(Math.random()*(i+1));
-
   [copy[i],copy[j]]=[copy[j],copy[i]];
-
  }
-
  return copy;
-
 }
 
 function imageFor(video){
-
  const img=document.createElement("img");
-
- img.src=
- "https://i.ytimg.com/vi/"+
- video.id+"/hqdefault.jpg";
-
+ img.src="https://i.ytimg.com/vi/"+video.id+"/hqdefault.jpg";
  img.alt=video.title;
-
  return img;
-
 }
 
 function playVideo(id){
-
  $("player").src=
  "https://www.youtube.com/embed/"+id+
  "?autoplay=1&playsinline=1";
 
  window.scrollTo(0,0);
-
 }
 
 function saveItem(id,button){
 
  if(saved.includes(id)){
-
   saved=saved.filter(v=>v!==id);
-
  }else{
-
   saved.push(id);
-
  }
 
- localStorage.setItem(
-  "savedVideos",
-  JSON.stringify(saved)
- );
+ localStorage.setItem("savedVideos",JSON.stringify(saved));
 
  button.style.color=
  saved.includes(id)?"#a7e3ba":"#eee";
 
+ if(category==="보관함")showSaved();
 }
 
 function renderFeatured(list){
@@ -457,22 +405,17 @@ function renderFeatured(list){
  for(const video of list.slice(0,2)){
 
   const button=document.createElement("button");
-
   button.className="feature";
 
   const title=document.createElement("div");
-
   title.className="featureTitle";
   title.textContent=video.title;
 
   button.append(imageFor(video),title);
-
   button.onclick=()=>playVideo(video.id);
 
   $("featured").append(button);
-
  }
-
 }
 
 function renderList(list){
@@ -486,7 +429,6 @@ function renderList(list){
 
   const img=imageFor(video);
   img.className="thumbnail";
-
   img.onclick=()=>playVideo(video.id);
 
   const info=document.createElement("div");
@@ -495,7 +437,6 @@ function renderList(list){
   const title=document.createElement("div");
   title.className="title";
   title.textContent=video.title;
-
   title.onclick=()=>playVideo(video.id);
 
   const meta=document.createElement("div");
@@ -543,34 +484,29 @@ function renderList(list){
   item.append(img,info);
 
   $("results").append(item);
-
  }
-
 }
 
 function showVideos(){
 
- const list=shuffle(
-  videos.filter(v=>
-   category==="전체"||
-   v.category===category
-  )
- );
-
- if(category==="전체"){
-
-  renderFeatured(list);
-
-  renderList(list.slice(2));
-
- }else{
-
-  $("featured").replaceChildren();
-
-  renderList(list);
-
+ if(category==="보관함"){
+  showSaved();
+  return;
  }
 
+ message("");
+
+ const list=shuffle(videos.filter(
+  v=>category==="전체"||v.category===category
+ ));
+
+ if(category==="전체"){
+  renderFeatured(list);
+  renderList(list.slice(2));
+ }else{
+  $("featured").replaceChildren();
+  renderList(list);
+ }
 }
 
 function selectCategory(value,button){
@@ -578,12 +514,9 @@ function selectCategory(value,button){
  category=value;
 
  document.querySelectorAll(".categories button")
- .forEach(b=>
-  b.classList.toggle("selected",b===button)
- );
+ .forEach(b=>b.classList.toggle("selected",b===button));
 
  showVideos();
-
 }
 
 function goHome(){
@@ -593,63 +526,52 @@ function goHome(){
  category="전체";
 
  document.querySelectorAll(".categories button")
- .forEach((b,i)=>
-  b.classList.toggle("selected",i===0)
- );
+ .forEach((b,i)=>b.classList.toggle("selected",i===0));
 
  showVideos();
-
  window.scrollTo(0,0);
-
 }
 
 function showFeatured(){
-
  goHome();
-
- $("featured").scrollIntoView({
-  behavior:"smooth"
- });
-
+ $("featured").scrollIntoView({behavior:"smooth"});
 }
 
 function showSaved(){
 
+ category="보관함";
+
+ document.querySelectorAll(".categories button")
+ .forEach(b=>b.classList.toggle(
+  "selected",b.textContent.trim()==="보관함"
+ ));
+
  $("featured").replaceChildren();
 
- renderList(
-  videos.filter(v=>saved.includes(v.id))
- );
+ renderList(videos.filter(v=>saved.includes(v.id)));
 
  message(saved.length?"":"저장한 영상이 없습니다.");
 
  window.scrollTo(0,0);
-
 }
 
 function togglePanel(){
-
  $("panel").classList.toggle("open");
-
  window.scrollTo(0,0);
-
 }
 
 function setProfile(src){
 
  const img=document.createElement("img");
-
  img.id="profile";
  img.src=src;
 
  $("profileArea").replaceChildren(img);
-
 }
 
 function changeProfile(event){
 
  const file=event.target.files[0];
-
  if(!file)return;
 
  const reader=new FileReader();
@@ -661,7 +583,6 @@ function changeProfile(event){
   img.onload=()=>{
 
    const canvas=document.createElement("canvas");
-
    canvas.width=96;
    canvas.height=96;
 
@@ -674,12 +595,9 @@ function changeProfile(event){
     size,size,0,0,96,96
    );
 
-   const src=canvas.toDataURL(
-    "image/jpeg",0.85
-   );
+   const src=canvas.toDataURL("image/jpeg",0.85);
 
    localStorage.setItem("profilePhoto",src);
-
    setProfile(src);
 
    $("panel").classList.remove("open");
@@ -687,111 +605,76 @@ function changeProfile(event){
   };
 
   img.src=reader.result;
-
  };
 
  reader.readAsDataURL(file);
-
 }
-
-/* 카메라 연결 */
 
 function cameraIsActive(){
 
  return !!stream&&stream.getVideoTracks().some(
   t=>t.readyState==="live"
  );
-
 }
 
 function stopCamera(){
 
- if(stream){
-  stream.getTracks().forEach(t=>t.stop());
- }
+ if(stream)stream.getTracks().forEach(t=>t.stop());
 
  stream=null;
 
  $("preview").srcObject=null;
-
  $("cameraStart").style.display="flex";
-
 }
 
 async function startCamera(){
 
  if(cameraIsActive())return stream;
-
  if(pending)return pending;
 
  pending=(async()=>{
 
   if(!navigator.mediaDevices?.getUserMedia){
-
    throw new Error("HTTPS 접속이 필요합니다.");
-
   }
 
-  if(stream){
-
-   stream.getTracks().forEach(t=>t.stop());
-
-  }
+  if(stream)stream.getTracks().forEach(t=>t.stop());
 
   stream=await navigator.mediaDevices.getUserMedia({
 
    video:{
-
     facingMode:{ideal:"environment"},
     width:{ideal:1920},
     height:{ideal:1080},
     frameRate:{ideal:30}
-
    },
 
    audio:false
-
   });
 
   $("preview").srcObject=stream;
-
   $("preview").play().catch(()=>{});
-
   $("cameraStart").style.display="none";
 
   return stream;
-
  })();
 
  try{
-
   return await pending;
-
  }finally{
-
   pending=null;
-
  }
-
 }
 
 async function enableCamera(){
 
  try{
-
   await startCamera();
-
   message("");
-
  }catch(e){
-
   message("카메라 오류: "+e.message);
-
  }
-
 }
-
-/* 미리보기 숨기기 및 다시 표시 */
 
 async function toggleCamera(){
 
@@ -799,12 +682,10 @@ async function toggleCamera(){
 
  hidden=!hidden;
 
- $("camera").classList.toggle(
-  "hidden",hidden
- );
+ $("camera").classList.toggle("hidden",hidden);
 
  $("eyeSlash").style.display=
-  hidden?"block":"none";
+ hidden?"block":"none";
 
  $("hide").setAttribute(
   "aria-label",
@@ -813,21 +694,14 @@ async function toggleCamera(){
 
  if(hidden){
 
-  if(!recorder){
-
-   stopCamera();
-
-  }
+  if(!recorder)stopCamera();
 
  }else{
 
   await enableCamera();
 
  }
-
 }
-
-/* 미리보기 직접 터치 기능 */
 
 $("previewBox").addEventListener("click",e=>{
 
@@ -837,55 +711,34 @@ $("previewBox").addEventListener("click",e=>{
 
 });
 
-/* 녹화 버튼 상태 */
-
 function updateRecordUI(active){
 
- $("recordCircle").style.display=
-  active?"none":"block";
+ $("recordCircle").style.display=active?"none":"block";
+ $("recordSquare").style.display=active?"block":"none";
 
- $("recordSquare").style.display=
-  active?"block":"none";
-
- $("record").classList.toggle(
-  "active",active
- );
+ $("record").classList.toggle("active",active);
 
  $("record").setAttribute(
   "aria-label",
   active?"녹화 종료":"녹화 시작"
  );
-
 }
-
-/* 영상 저장 */
 
 function saveVideo(blob,ext){
 
  const url=URL.createObjectURL(blob);
-
  const a=document.createElement("a");
 
  a.href=url;
-
- a.download=
- "VIDEO_"+Date.now()+"."+ext;
+ a.download="VIDEO_"+Date.now()+"."+ext;
 
  document.body.append(a);
 
  a.click();
-
  a.remove();
 
- setTimeout(()=>{
-
-  URL.revokeObjectURL(url);
-
- },60000);
-
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
-
-/* 녹화 초기화 */
 
 function resetRecording(current){
 
@@ -900,15 +753,8 @@ function resetRecording(current){
 
  updateRecordUI(false);
 
- if(hidden){
-
-  stopCamera();
-
- }
-
+ if(hidden)stopCamera();
 }
-
-/* 반복 녹화 */
 
 async function toggleRecord(){
 
@@ -917,23 +763,16 @@ async function toggleRecord(){
  if(recorder?.state==="recording"){
 
   stopping=true;
-
   $("record").disabled=true;
 
   try{
-
    recorder.stop();
-
   }catch(e){
-
    resetRecording(recorder);
-
    message(e.message);
-
   }
 
   return;
-
  }
 
  if(hidden)return;
@@ -953,28 +792,18 @@ async function toggleRecord(){
   ];
 
   const mime=formats.find(
-   type=>MediaRecorder.isTypeSupported(type)
+   t=>MediaRecorder.isTypeSupported(t)
   );
 
-  const options={
+  const options={videoBitsPerSecond:8000000};
 
-   videoBitsPerSecond:8000000
-
-  };
-
-  if(mime){
-
-   options.mimeType=mime;
-
-  }
+  if(mime)options.mimeType=mime;
 
   let current;
 
   try{
 
-   current=new MediaRecorder(
-    activeStream,options
-   );
+   current=new MediaRecorder(activeStream,options);
 
   }catch(e){
 
@@ -987,30 +816,19 @@ async function toggleRecord(){
   recorder=current;
 
   current.ondataavailable=e=>{
-
-   if(e.data.size){
-
-    chunks.push(e.data);
-
-   }
-
+   if(e.data.size)chunks.push(e.data);
   };
 
   current.onstop=()=>{
 
    try{
 
-    const type=
-    current.mimeType||
-    chunks[0]?.type||
-    "video/webm";
+    const type=current.mimeType||
+     chunks[0]?.type||"video/webm";
 
-    const ext=
-    type.includes("mp4")?"mp4":"webm";
+    const ext=type.includes("mp4")?"mp4":"webm";
 
-    const blob=new Blob(
-     chunks,{type}
-    );
+    const blob=new Blob(chunks,{type});
 
     if(blob.size){
 
@@ -1029,11 +847,9 @@ async function toggleRecord(){
    }finally{
 
     chunks.length=0;
-
     resetRecording(current);
 
    }
-
   };
 
   current.onerror=e=>{
@@ -1043,13 +859,9 @@ async function toggleRecord(){
    if(current.state==="recording"){
 
     try{
-
      current.stop();
-
     }catch{
-
      resetRecording(current);
-
     }
 
    }else{
@@ -1057,21 +869,17 @@ async function toggleRecord(){
     resetRecording(current);
 
    }
-
   };
 
   current.start(1000);
 
   updateRecordUI(true);
-
   message("");
 
  }catch(e){
 
   recorder=null;
-
   stopping=false;
-
   updateRecordUI(false);
 
   message("녹화 오류: "+e.message);
@@ -1080,28 +888,16 @@ async function toggleRecord(){
 
   busy=false;
 
-  if(!stopping){
-
-   $("record").disabled=false;
-
-  }
+  if(!stopping)$("record").disabled=false;
 
  }
-
 }
-
-/* 최초 실행 */
 
 showVideos();
 
-const profilePhoto=
-localStorage.getItem("profilePhoto");
+const profilePhoto=localStorage.getItem("profilePhoto");
 
-if(profilePhoto){
-
- setProfile(profilePhoto);
-
-}
+if(profilePhoto)setProfile(profilePhoto);
 
 requestAnimationFrame(()=>{
 
@@ -1111,8 +907,7 @@ requestAnimationFrame(()=>{
 
    if(navigator.permissions){
 
-    const p=
-    await navigator.permissions.query({
+    const p=await navigator.permissions.query({
      name:"camera"
     });
 
@@ -1121,7 +916,6 @@ requestAnimationFrame(()=>{
      await startCamera();
 
     }
-
    }
 
   }catch(e){}
@@ -1135,7 +929,6 @@ window.addEventListener("beforeunload",e=>{
  if(recorder?.state==="recording"||stopping){
 
   e.preventDefault();
-
   e.returnValue="";
 
  }
