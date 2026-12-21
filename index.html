@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Video Studio - VER10.1</title>
-
+<title>Video Studio - VER11.1 RSS</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#eee;font-family:Arial,sans-serif}
@@ -18,13 +17,11 @@ header{display:flex;align-items:center;padding:14px 16px;gap:8px}
 .categories{display:flex;gap:15px;padding:7px 14px 13px;overflow-x:auto;scrollbar-width:none}
 .categories button{white-space:nowrap;font-size:15px;padding:10px 8px;font-weight:600}
 .categories .selected{background:#303432;color:#d4eddf;border-radius:24px;padding:10px 20px}
-
 #featured{display:flex;gap:4px;padding:0 4px 18px}
 .feature{width:50%;aspect-ratio:2/3;position:relative;overflow:hidden;border-radius:14px;background:#222;padding:0}
 .feature img{width:100%;height:100%;object-fit:cover}
 .feature::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000d)}
 .featureTitle{position:absolute;bottom:12px;left:10px;right:10px;font-size:14px;font-weight:600;line-height:1.5;text-align:left;z-index:1}
-
 #player{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:#000}
 #player:not([src]){display:none}
 #results{padding-bottom:145px}
@@ -39,173 +36,37 @@ header{display:flex;align-items:center;padding:14px 16px;gap:8px}
 .actions{margin-left:auto;display:flex;gap:9px}
 .actions button{padding:4px}
 .actions svg{width:21px;height:21px}
-
-nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- height:57px;
- background:#111;
- border-top:1px solid #272727;
- display:grid;
- grid-template-columns:repeat(4,1fr);
- align-items:center;
- z-index:100;
-}
-
-nav button{
- display:flex;
- align-items:center;
- justify-content:center;
- padding:12px 0;
-}
-
-nav svg{
- width:27px;
- height:27px;
- stroke:#eee;
- fill:none;
- stroke-width:1.8;
-}
-
-#profile{
- width:30px;
- height:30px;
- border-radius:50%;
- object-fit:cover;
-}
-
-.profileInitial{
- width:30px;
- height:30px;
- border-radius:50%;
- background:#354f43;
- display:flex;
- align-items:center;
- justify-content:center;
- font-weight:bold;
-}
-
-#camera{
- position:fixed;
- left:50%;
- transform:translateX(-50%);
- bottom:63px;
- width:55px;
- z-index:200;
-}
-
-#cameraControls{
- display:flex;
- gap:2px;
- width:55px;
- margin-bottom:2px;
-}
-
-.cameraButton{
- flex:1;
- min-width:0;
- height:23px;
- padding:0;
- border-radius:3px;
- background:#292929;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-
-.cameraButton svg{
- width:15px;
- height:15px;
-}
-
-#previewBox{
- width:55px;
- height:42px;
- position:relative;
- overflow:hidden;
- border-radius:3px;
- background:#222;
- cursor:pointer;
- touch-action:manipulation;
- -webkit-tap-highlight-color:transparent;
-}
-
-#preview{
- width:55px;
- height:42px;
- object-fit:cover;
- display:block;
-}
-
-#cameraStart{
- position:absolute;
- inset:0;
- display:flex;
- align-items:center;
- justify-content:center;
- background:#252525;
-}
-
-#camera.hidden #previewBox{
- background:transparent;
- pointer-events:auto;
-}
-
-#camera.hidden #preview{
- visibility:hidden;
-}
-
-#camera.hidden #cameraStart{
- display:none!important;
-}
-
-#camera.hidden #record:not(.active){
- display:none;
-}
-
-#record.active{
- background:#502020;
-}
-
-#message{
- font-size:12px;
- color:#aaa;
- padding:8px 14px;
-}
-
+nav{position:fixed;bottom:0;left:0;width:100%;height:57px;background:#111;border-top:1px solid #272727;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;z-index:100}
+nav button{display:flex;align-items:center;justify-content:center;padding:12px 0}
+nav svg{width:27px;height:27px;stroke:#eee;fill:none;stroke-width:1.8}
+#profile{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.profileInitial{width:30px;height:30px;border-radius:50%;background:#354f43;display:flex;align-items:center;justify-content:center;font-weight:bold}
+#camera{position:fixed;left:50%;transform:translateX(-50%);bottom:63px;width:55px;z-index:200}
+#cameraControls{display:flex;justify-content:center;width:55px;margin-bottom:2px}
+.cameraButton{flex:0 0 26px;width:26px;min-width:0;height:23px;padding:0;border-radius:3px;background:#292929;display:flex;align-items:center;justify-content:center}
+.cameraButton svg{width:15px;height:15px}
+#previewBox{width:55px;height:42px;position:relative;overflow:hidden;border-radius:3px;background:#222;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#preview{width:55px;height:42px;object-fit:cover;display:block}
+#cameraStart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#252525}
+#camera.hidden #previewBox{background:transparent;pointer-events:auto}
+#camera.hidden #preview{visibility:hidden}
+#camera.hidden #cameraStart{display:none!important}
+#record.active{background:#502020}
+#message{font-size:12px;color:#aaa;padding:8px 14px}
 #message:empty{display:none}
 #panel{display:none;padding:15px;background:#1c1c1c}
 #panel.open{display:block}
 #panel input{max-width:100%;color:#eee}
 </style>
 </head>
-
 <body>
-
 <header>
- <span class="logo">▶</span>
- <span class="brand">Video Studio</span>
-
+ <span class="logo">▶</span><span class="brand">Video Studio</span>
  <div class="right">
-
-  <button onclick="showVideos()" aria-label="새로고침">
-   <svg class="icon" viewBox="0 0 24 24">
-    <path d="M20 7V2M20 7H15"/>
-    <path d="M20 7A9 9 0 1 0 21 15"/>
-   </svg>
-  </button>
-
-  <button onclick="showSaved()" aria-label="보관함">
-   <svg class="icon" viewBox="0 0 24 24">
-    <path d="M6 3H18V21L12 17L6 21Z"/>
-   </svg>
-  </button>
-
+  <button onclick="refreshRecommendations()" aria-label="새로고침"><svg class="icon" viewBox="0 0 24 24"><path d="M20 7V2M20 7H15"/><path d="M20 7A9 9 0 1 0 21 15"/></svg></button>
+  <button onclick="showSaved()" aria-label="보관함"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3H18V21L12 17L6 21Z"/></svg></button>
  </div>
 </header>
-
 <div class="categories">
  <button class="selected" onclick="selectCategory('전체',this)">홈</button>
  <button onclick="selectCategory('요리',this)">요리</button>
@@ -213,124 +74,29 @@ nav svg{
  <button onclick="selectCategory('뉴스',this)">뉴스</button>
  <button onclick="showSaved()">보관함</button>
 </div>
-
-<div id="panel">
- <label>프로필 사진 변경</label>
- <input type="file" accept="image/*" onchange="changeProfile(event)">
-</div>
-
-<iframe id="player"
- title="YouTube Player"
- allow="autoplay; encrypted-media; picture-in-picture"
- allowfullscreen>
-</iframe>
-
-<div id="message"></div>
-<div id="featured"></div>
-<div id="results"></div>
-
+<div id="panel"><label>프로필 사진 변경</label><input type="file" accept="image/*" onchange="changeProfile(event)"></div>
+<iframe id="player" title="YouTube Player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<div id="message"></div><div id="featured"></div><div id="results"></div>
 <nav>
-
- <button onclick="goHome()" aria-label="홈">
-  <svg viewBox="0 0 24 24">
-   <path fill="#eee" d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
-  </svg>
- </button>
-
- <button onclick="showFeatured()" aria-label="추천 영상">
-  <svg viewBox="0 0 24 24">
-   <rect x="5" y="2" width="14" height="20" rx="4"/>
-   <path d="M10 8L15 12L10 16Z"/>
-  </svg>
- </button>
-
- <button onclick="showSaved()" aria-label="보관함">
-  <svg viewBox="0 0 24 24">
-   <path d="M6 3H18V21L12 17L6 21Z"/>
-  </svg>
- </button>
-
- <button onclick="togglePanel()" aria-label="프로필">
-  <div id="profileArea">
-   <div class="profileInitial">T</div>
-  </div>
- </button>
-
+ <button onclick="goHome()" aria-label="홈"><svg viewBox="0 0 24 24"><path fill="#eee" d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg></button>
+ <button onclick="showFeatured()" aria-label="추천 영상"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="4"/><path d="M10 8L15 12L10 16Z"/></svg></button>
+ <button onclick="showSaved()" aria-label="보관함"><svg viewBox="0 0 24 24"><path d="M6 3H18V21L12 17L6 21Z"/></svg></button>
+ <button onclick="togglePanel()" aria-label="프로필"><div id="profileArea"><div class="profileInitial">T</div></div></button>
 </nav>
-
 <div id="camera">
-
  <div id="cameraControls">
-
-  <button id="hide"
-   class="cameraButton"
-   aria-label="미리보기 숨기기"
-   onclick="toggleCamera()">
-
-   <svg viewBox="0 0 24 24"
-    fill="none"
-    stroke="#aaa"
-    stroke-width="1.8">
-
-    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-    <circle cx="12" cy="12" r="3"/>
-
-    <path id="eyeSlash"
-     d="M3 3L21 21"
-     style="display:none"/>
-
-   </svg>
-  </button>
-
-  <button id="record"
-   class="cameraButton"
-   aria-label="녹화 시작"
-   onclick="toggleRecord()">
-
-   <svg viewBox="0 0 20 20">
-    <circle id="recordCircle"
-     cx="10" cy="10" r="7"
-     fill="#ff3030"/>
-
-    <rect id="recordSquare"
-     x="4" y="4" width="12" height="12"
-     fill="#ff3030"
-     style="display:none"/>
-   </svg>
-
+  <button id="record" class="cameraButton" aria-label="녹화 시작" onclick="toggleRecord()">
+   <svg viewBox="0 0 20 20"><circle id="recordCircle" cx="10" cy="10" r="7" fill="#ff3030"/><rect id="recordSquare" x="4" y="4" width="12" height="12" fill="#ff3030" style="display:none"/></svg>
   </button>
  </div>
-
- <div id="previewBox">
-
-  <video id="preview"
-   autoplay muted playsinline></video>
-
-  <button id="cameraStart"
-   onclick="enableCamera()"
-   aria-label="카메라 켜기">
-
-   <svg width="19" height="19"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="#aaa"
-    stroke-width="1.6">
-
-    <rect x="2" y="5"
-     width="14" height="14" rx="2"/>
-
-    <path d="M16 10L22 6V18L16 14"/>
-
-   </svg>
-  </button>
-
+ <div id="previewBox" role="button" tabindex="0" aria-label="카메라 미리보기 표시 전환">
+  <video id="preview" autoplay muted playsinline></video>
+  <div id="cameraStart" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.6"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10L22 6V18L16 14"/></svg></div>
  </div>
 </div>
-
 <script>
 const $=id=>document.getElementById(id);
-
-const videos=[
+const fallbackVideos=[
  {id:"xPGd0nKbZBo",title:"겨울에 해먹기 좋은 집밥 요리 5가지",channel:"Jungmi Kitchen",views:"4.7만",date:"2026-12-11",category:"요리"},
  {id:"AUFzzwv8gDc",title:"연말 홈파티 배추 요리",channel:"메리니즈부엌",views:"9.9천",date:"2026-12-11",category:"요리"},
  {id:"Bd6i7QKoz0k",title:"청담동 요리 선생님의 김장 비법",channel:"살롱드쿡",views:"20만",date:"2026-11-12",category:"요리"},
@@ -339,602 +105,155 @@ const videos=[
  {id:"TFcNckg-1bQ",title:"백종원의 고추장찌개",channel:"백종원",views:"21만",date:"2026-08-31",category:"요리"},
  {id:"PszR5oVUs_Y",title:"냉장고를 부탁해 손종원의 달걀 요리",channel:"JTBC Life",views:"27만",date:"2026-07-28",category:"예능"}
 ];
-
-let category="전체";
-let saved=[];
-
-try{
- saved=JSON.parse(localStorage.getItem("savedVideos")||"[]");
-}catch(e){}
-
-let stream=null;
-let pending=null;
-let recorder=null;
-let hidden=false;
-let busy=false;
-let stopping=false;
-
-function message(text){
- $("message").textContent=text;
+let videos=[...fallbackVideos];
+let rssLoading=null;
+function validFeed(data){
+ return Array.isArray(data.videos)?data.videos.filter(v=>
+  v&&typeof v.id==="string"&&/^[A-Za-z0-9_-]{11}$/.test(v.id)&&
+  typeof v.title==="string"&&typeof v.channel==="string"&&
+  typeof v.date==="string"&&typeof v.category==="string"
+ ).map(v=>({id:v.id,title:v.title,channel:v.channel,date:v.date,category:v.category,views:String(v.views||"")})):[];
 }
-
-function shuffle(list){
- const copy=[...list];
- for(let i=copy.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [copy[i],copy[j]]=[copy[j],copy[i]];
- }
- return copy;
-}
-
-function imageFor(video){
- const img=document.createElement("img");
- img.src="https://i.ytimg.com/vi/"+video.id+"/hqdefault.jpg";
- img.alt=video.title;
- return img;
-}
-
-function playVideo(id){
- $("player").src=
- "https://www.youtube.com/embed/"+id+
- "?autoplay=1&playsinline=1";
-
- window.scrollTo(0,0);
-}
-
-function saveItem(id,button){
-
- if(saved.includes(id)){
-  saved=saved.filter(v=>v!==id);
- }else{
-  saved.push(id);
- }
-
- localStorage.setItem("savedVideos",JSON.stringify(saved));
-
- button.style.color=
- saved.includes(id)?"#a7e3ba":"#eee";
-
- if(category==="보관함")showSaved();
-}
-
-function renderFeatured(list){
-
- $("featured").replaceChildren();
-
- for(const video of list.slice(0,2)){
-
-  const button=document.createElement("button");
-  button.className="feature";
-
-  const title=document.createElement("div");
-  title.className="featureTitle";
-  title.textContent=video.title;
-
-  button.append(imageFor(video),title);
-  button.onclick=()=>playVideo(video.id);
-
-  $("featured").append(button);
- }
-}
-
-function renderList(list){
-
- $("results").replaceChildren();
-
- for(const video of list){
-
-  const item=document.createElement("article");
-  item.className="item";
-
-  const img=imageFor(video);
-  img.className="thumbnail";
-  img.onclick=()=>playVideo(video.id);
-
-  const info=document.createElement("div");
-  info.className="info";
-
-  const title=document.createElement("div");
-  title.className="title";
-  title.textContent=video.title;
-  title.onclick=()=>playVideo(video.id);
-
-  const meta=document.createElement("div");
-  meta.className="metadata";
-
-  const avatar=document.createElement("div");
-  avatar.className="avatar";
-  avatar.textContent=video.channel[0];
-
-  const text=document.createElement("div");
-
-  const channel=document.createElement("div");
-  channel.className="channel";
-  channel.textContent=video.channel;
-
-  const sub=document.createElement("div");
-  sub.className="sub";
-
-  sub.textContent=[
-   video.views?"조회수 "+video.views+"회":"",
-   video.date
-  ].filter(Boolean).join("  ");
-
-  text.append(channel,sub);
-
-  const actions=document.createElement("div");
-  actions.className="actions";
-
-  const bookmark=document.createElement("button");
-
-  bookmark.setAttribute("aria-label","영상 저장");
-
-  bookmark.innerHTML=
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3H18V21L12 17L6 21Z"/></svg>';
-
-  bookmark.style.color=
-  saved.includes(video.id)?"#a7e3ba":"#eee";
-
-  bookmark.onclick=()=>saveItem(video.id,bookmark);
-
-  actions.append(bookmark);
-
-  meta.append(avatar,text,actions);
-  info.append(title,meta);
-  item.append(img,info);
-
-  $("results").append(item);
- }
-}
-
-function showVideos(){
-
- if(category==="보관함"){
-  showSaved();
-  return;
- }
-
- message("");
-
- const list=shuffle(videos.filter(
-  v=>category==="전체"||v.category===category
- ));
-
- if(category==="전체"){
-  renderFeatured(list);
-  renderList(list.slice(2));
- }else{
-  $("featured").replaceChildren();
-  renderList(list);
- }
-}
-
-function selectCategory(value,button){
-
- category=value;
-
- document.querySelectorAll(".categories button")
- .forEach(b=>b.classList.toggle("selected",b===button));
-
- showVideos();
-}
-
-function goHome(){
-
- $("player").removeAttribute("src");
-
- category="전체";
-
- document.querySelectorAll(".categories button")
- .forEach((b,i)=>b.classList.toggle("selected",i===0));
-
- showVideos();
- window.scrollTo(0,0);
-}
-
-function showFeatured(){
- goHome();
- $("featured").scrollIntoView({behavior:"smooth"});
-}
-
-function showSaved(){
-
- category="보관함";
-
- document.querySelectorAll(".categories button")
- .forEach(b=>b.classList.toggle(
-  "selected",b.textContent.trim()==="보관함"
- ));
-
- $("featured").replaceChildren();
-
- renderList(videos.filter(v=>saved.includes(v.id)));
-
- message(saved.length?"":"저장한 영상이 없습니다.");
-
- window.scrollTo(0,0);
-}
-
-function togglePanel(){
- $("panel").classList.toggle("open");
- window.scrollTo(0,0);
-}
-
-function setProfile(src){
-
- const img=document.createElement("img");
- img.id="profile";
- img.src=src;
-
- $("profileArea").replaceChildren(img);
-}
-
-function changeProfile(event){
-
- const file=event.target.files[0];
- if(!file)return;
-
- const reader=new FileReader();
-
- reader.onload=()=>{
-
-  const img=new Image();
-
-  img.onload=()=>{
-
-   const canvas=document.createElement("canvas");
-   canvas.width=96;
-   canvas.height=96;
-
-   const size=Math.min(img.width,img.height);
-
-   canvas.getContext("2d").drawImage(
-    img,
-    (img.width-size)/2,
-    (img.height-size)/2,
-    size,size,0,0,96,96
-   );
-
-   const src=canvas.toDataURL("image/jpeg",0.85);
-
-   localStorage.setItem("profilePhoto",src);
-   setProfile(src);
-
-   $("panel").classList.remove("open");
-
-  };
-
-  img.src=reader.result;
- };
-
- reader.readAsDataURL(file);
-}
-
-function cameraIsActive(){
-
- return !!stream&&stream.getVideoTracks().some(
-  t=>t.readyState==="live"
- );
-}
-
-function stopCamera(){
-
- if(stream)stream.getTracks().forEach(t=>t.stop());
-
- stream=null;
-
- $("preview").srcObject=null;
- $("cameraStart").style.display="flex";
-}
-
-async function startCamera(){
-
- if(cameraIsActive())return stream;
- if(pending)return pending;
-
- pending=(async()=>{
-
-  if(!navigator.mediaDevices?.getUserMedia){
-   throw new Error("HTTPS 접속이 필요합니다.");
+async function refreshFeed(){
+ if(rssLoading)return rssLoading;
+ rssLoading=(async()=>{
+  try{
+   const response=await fetch("./videos.json",{cache:"no-store"});
+   if(!response.ok)throw new Error("Feed unavailable");
+   const latest=validFeed(await response.json());
+   if(!latest.length)return;
+   videos=latest;
+   try{localStorage.setItem("rssVideos",JSON.stringify(latest))}catch(e){}
+   showVideos();
+  }catch(e){
+   // Keep the last usable feed, or the original built-in list.
   }
-
-  if(stream)stream.getTracks().forEach(t=>t.stop());
-
-  stream=await navigator.mediaDevices.getUserMedia({
-
-   video:{
-    facingMode:{ideal:"environment"},
-    width:{ideal:1920},
-    height:{ideal:1080},
-    frameRate:{ideal:30}
-   },
-
-   audio:false
-  });
-
-  $("preview").srcObject=stream;
-  $("preview").play().catch(()=>{});
-  $("cameraStart").style.display="none";
-
-  return stream;
  })();
-
- try{
-  return await pending;
- }finally{
-  pending=null;
+ try{await rssLoading}finally{rssLoading=null}
+}
+function refreshRecommendations(){showVideos();refreshFeed()}
+try{
+ const last=validFeed({videos:JSON.parse(localStorage.getItem("rssVideos")||"[]")});
+ if(last.length)videos=last;
+}catch(e){}
+let category="전체",saved=[],savedDetails={};
+try{saved=JSON.parse(localStorage.getItem("savedVideos")||"[]");savedDetails=JSON.parse(localStorage.getItem("rssSavedDetails")||"{}")}catch(e){}
+let stream=null,pending=null,recorder=null,hidden=false,busy=false,stopping=false;
+function message(text){$("message").textContent=text}
+function shuffle(list){
+ const copy=[...list];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy;
+}
+function imageFor(video){const img=document.createElement("img");img.src="https://i.ytimg.com/vi/"+video.id+"/hqdefault.jpg";img.alt=video.title;return img}
+function playVideo(id){$("player").src="https://www.youtube.com/embed/"+id+"?autoplay=1&playsinline=1";window.scrollTo(0,0)}
+function saveItem(id,button){
+ if(saved.includes(id)){saved=saved.filter(v=>v!==id);delete savedDetails[id]}else{saved.push(id);const v=videos.find(v=>v.id===id);if(v)savedDetails[id]=v}
+ try{localStorage.setItem("rssSavedDetails",JSON.stringify(savedDetails))}catch(e){}
+ localStorage.setItem("savedVideos",JSON.stringify(saved));button.style.color=saved.includes(id)?"#a7e3ba":"#eee";if(category==="보관함")showSaved();
+}
+function renderFeatured(list){
+ $("featured").replaceChildren();
+ for(const video of list.slice(0,2)){
+  const button=document.createElement("button");button.className="feature";
+  const title=document.createElement("div");title.className="featureTitle";title.textContent=video.title;
+  button.append(imageFor(video),title);button.onclick=()=>playVideo(video.id);$("featured").append(button);
  }
 }
-
-async function enableCamera(){
-
- try{
-  await startCamera();
-  message("");
- }catch(e){
-  message("카메라 오류: "+e.message);
+function renderList(list){
+ $("results").replaceChildren();
+ for(const video of list){
+  const item=document.createElement("article");item.className="item";
+  const img=imageFor(video);img.className="thumbnail";img.onclick=()=>playVideo(video.id);
+  const info=document.createElement("div");info.className="info";
+  const title=document.createElement("div");title.className="title";title.textContent=video.title;title.onclick=()=>playVideo(video.id);
+  const meta=document.createElement("div");meta.className="metadata";
+  const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=video.channel[0];
+  const text=document.createElement("div");
+  const channel=document.createElement("div");channel.className="channel";channel.textContent=video.channel;
+  const sub=document.createElement("div");sub.className="sub";sub.textContent=[video.views?"조회수 "+video.views+"회":"",video.date].filter(Boolean).join("  ");
+  text.append(channel,sub);
+  const actions=document.createElement("div");actions.className="actions";
+  const bookmark=document.createElement("button");bookmark.setAttribute("aria-label","영상 저장");bookmark.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3H18V21L12 17L6 21Z"/></svg>';
+  bookmark.style.color=saved.includes(video.id)?"#a7e3ba":"#eee";bookmark.onclick=()=>saveItem(video.id,bookmark);actions.append(bookmark);
+  meta.append(avatar,text,actions);info.append(title,meta);item.append(img,info);$("results").append(item);
  }
 }
-
+function showVideos(){
+ if(category==="보관함"){showSaved();return}
+ message("");const list=shuffle(videos.filter(v=>category==="전체"||v.category===category));
+ if(category==="전체"){renderFeatured(list);renderList(list.slice(2))}else{$("featured").replaceChildren();renderList(list)}
+}
+function selectCategory(value,button){category=value;document.querySelectorAll(".categories button").forEach(b=>b.classList.toggle("selected",b===button));showVideos()}
+function goHome(){$("player").removeAttribute("src");category="전체";document.querySelectorAll(".categories button").forEach((b,i)=>b.classList.toggle("selected",i===0));showVideos();window.scrollTo(0,0)}
+function showFeatured(){goHome();$("featured").scrollIntoView({behavior:"smooth"})}
+function showSaved(){category="보관함";document.querySelectorAll(".categories button").forEach(b=>b.classList.toggle("selected",b.textContent.trim()==="보관함"));$("featured").replaceChildren();renderList(saved.map(id=>videos.find(v=>v.id===id)||savedDetails[id]||fallbackVideos.find(v=>v.id===id)).filter(Boolean));message(saved.length?"":"저장한 영상이 없습니다.");window.scrollTo(0,0)}
+function togglePanel(){$("panel").classList.toggle("open");window.scrollTo(0,0)}
+function setProfile(src){const img=document.createElement("img");img.id="profile";img.src=src;$("profileArea").replaceChildren(img)}
+function changeProfile(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{
+  const img=new Image();img.onload=()=>{
+   const canvas=document.createElement("canvas");canvas.width=96;canvas.height=96;const size=Math.min(img.width,img.height);
+   canvas.getContext("2d").drawImage(img,(img.width-size)/2,(img.height-size)/2,size,size,0,0,96,96);
+   const src=canvas.toDataURL("image/jpeg",0.85);localStorage.setItem("profilePhoto",src);setProfile(src);$("panel").classList.remove("open");
+  };img.src=reader.result;
+ };reader.readAsDataURL(file);
+}
+function cameraIsActive(){return !!stream&&stream.getVideoTracks().some(t=>t.readyState==="live")}
+function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("preview").srcObject=null;$("cameraStart").style.display="flex"}
+async function startCamera(){
+ if(cameraIsActive())return stream;if(pending)return pending;
+ pending=(async()=>{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error("HTTPS 접속이 필요합니다.");
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false});
+  $("preview").srcObject=stream;$("preview").play().catch(()=>{});$("cameraStart").style.display="none";return stream;
+ })();
+ try{return await pending}finally{pending=null}
+}
+async function enableCamera(){try{await startCamera();message("")}catch(e){message("카메라 오류: "+e.message)}}
 async function toggleCamera(){
-
  if(busy||stopping||pending)return;
-
- hidden=!hidden;
-
- $("camera").classList.toggle("hidden",hidden);
-
- $("eyeSlash").style.display=
- hidden?"block":"none";
-
- $("hide").setAttribute(
-  "aria-label",
-  hidden?"미리보기 보이기":"미리보기 숨기기"
- );
-
- if(hidden){
-
-  if(!recorder)stopCamera();
-
- }else{
-
-  await enableCamera();
-
- }
+ if(!hidden&&!cameraIsActive()){await enableCamera();return;}
+ hidden=!hidden;$("camera").classList.toggle("hidden",hidden);
+ if(hidden){if(!recorder)stopCamera()}else{await enableCamera()}
 }
-
-$("previewBox").addEventListener("click",e=>{
-
- if(e.target.closest("#cameraStart"))return;
-
- toggleCamera();
-
-});
-
+$("previewBox").addEventListener("click",toggleCamera);
+$("previewBox").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleCamera()}});
 function updateRecordUI(active){
-
- $("recordCircle").style.display=active?"none":"block";
- $("recordSquare").style.display=active?"block":"none";
-
- $("record").classList.toggle("active",active);
-
- $("record").setAttribute(
-  "aria-label",
-  active?"녹화 종료":"녹화 시작"
- );
+ $("recordCircle").style.display=active?"none":"block";$("recordSquare").style.display=active?"block":"none";$("record").classList.toggle("active",active);$("record").setAttribute("aria-label",active?"녹화 종료":"녹화 시작");
 }
-
-function saveVideo(blob,ext){
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
-
- a.href=url;
- a.download="VIDEO_"+Date.now()+"."+ext;
-
- document.body.append(a);
-
- a.click();
- a.remove();
-
- setTimeout(()=>URL.revokeObjectURL(url),60000);
-}
-
-function resetRecording(current){
-
- if(recorder!==current)return;
-
- recorder=null;
-
- busy=false;
- stopping=false;
-
- $("record").disabled=false;
-
- updateRecordUI(false);
-
- if(hidden)stopCamera();
-}
-
+function saveVideo(blob,ext){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="VIDEO_"+Date.now()+"."+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function resetRecording(current){if(recorder!==current)return;recorder=null;busy=false;stopping=false;$("record").disabled=false;updateRecordUI(false);if(hidden)stopCamera()}
 async function toggleRecord(){
-
  if(busy||stopping)return;
-
  if(recorder?.state==="recording"){
-
-  stopping=true;
-  $("record").disabled=true;
-
-  try{
-   recorder.stop();
-  }catch(e){
-   resetRecording(recorder);
-   message(e.message);
-  }
-
-  return;
+  stopping=true;$("record").disabled=true;try{recorder.stop()}catch(e){resetRecording(recorder);message(e.message)}return;
  }
-
- if(hidden)return;
-
- busy=true;
-
- $("record").disabled=true;
-
+ busy=true;$("record").disabled=true;
  try{
-
   const activeStream=await startCamera();
-
-  const formats=[
-   "video/mp4",
-   "video/webm;codecs=vp8",
-   "video/webm"
-  ];
-
-  const mime=formats.find(
-   t=>MediaRecorder.isTypeSupported(t)
-  );
-
-  const options={videoBitsPerSecond:8000000};
-
+  const formats=["video/mp4","video/webm;codecs=vp8","video/webm"];
+  const mime=formats.find(t=>MediaRecorder.isTypeSupported(t)),options={videoBitsPerSecond:8000000};
   if(mime)options.mimeType=mime;
-
-  let current;
-
-  try{
-
-   current=new MediaRecorder(activeStream,options);
-
-  }catch(e){
-
-   current=new MediaRecorder(activeStream);
-
-  }
-
-  const chunks=[];
-
-  recorder=current;
-
-  current.ondataavailable=e=>{
-   if(e.data.size)chunks.push(e.data);
-  };
-
+  let current;try{current=new MediaRecorder(activeStream,options)}catch(e){current=new MediaRecorder(activeStream)}
+  const chunks=[];recorder=current;
+  current.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   current.onstop=()=>{
-
-   try{
-
-    const type=current.mimeType||
-     chunks[0]?.type||"video/webm";
-
-    const ext=type.includes("mp4")?"mp4":"webm";
-
-    const blob=new Blob(chunks,{type});
-
-    if(blob.size){
-
-     saveVideo(blob,ext);
-
-    }else{
-
-     message("저장할 영상이 없습니다.");
-
-    }
-
-   }catch(e){
-
-    message("저장 오류: "+e.message);
-
-   }finally{
-
-    chunks.length=0;
-    resetRecording(current);
-
-   }
+   try{const type=current.mimeType||chunks[0]?.type||"video/webm";const ext=type.includes("mp4")?"mp4":"webm";const blob=new Blob(chunks,{type});if(blob.size){saveVideo(blob,ext)}else{message("저장할 영상이 없습니다.")}}
+   catch(e){message("저장 오류: "+e.message)}
+   finally{chunks.length=0;resetRecording(current)}
   };
-
-  current.onerror=e=>{
-
-   message("녹화 오류");
-
-   if(current.state==="recording"){
-
-    try{
-     current.stop();
-    }catch{
-     resetRecording(current);
-    }
-
-   }else{
-
-    resetRecording(current);
-
-   }
-  };
-
-  current.start(1000);
-
-  updateRecordUI(true);
-  message("");
-
- }catch(e){
-
-  recorder=null;
-  stopping=false;
-  updateRecordUI(false);
-
-  message("녹화 오류: "+e.message);
-
- }finally{
-
-  busy=false;
-
-  if(!stopping)$("record").disabled=false;
-
- }
+  current.onerror=e=>{message("녹화 오류");if(current.state==="recording"){try{current.stop()}catch{resetRecording(current)}}else{resetRecording(current)}};
+  current.start(1000);updateRecordUI(true);message("");
+ }catch(e){recorder=null;stopping=false;updateRecordUI(false);message("녹화 오류: "+e.message)}
+ finally{busy=false;if(!stopping)$("record").disabled=false}
 }
-
 showVideos();
-
-const profilePhoto=localStorage.getItem("profilePhoto");
-
-if(profilePhoto)setProfile(profilePhoto);
-
-requestAnimationFrame(()=>{
-
- setTimeout(async()=>{
-
-  try{
-
-   if(navigator.permissions){
-
-    const p=await navigator.permissions.query({
-     name:"camera"
-    });
-
-    if(p.state==="granted"&&!hidden){
-
-     await startCamera();
-
-    }
-   }
-
-  }catch(e){}
-
- },300);
-
-});
-
-window.addEventListener("beforeunload",e=>{
-
- if(recorder?.state==="recording"||stopping){
-
-  e.preventDefault();
-  e.returnValue="";
-
- }
-
-});
-
+refreshFeed();
+setInterval(refreshFeed,60*60*1000);
+const profilePhoto=localStorage.getItem("profilePhoto");if(profilePhoto)setProfile(profilePhoto);
+requestAnimationFrame(()=>{setTimeout(async()=>{try{if(navigator.permissions){const p=await navigator.permissions.query({name:"camera"});if(p.state==="granted"&&!hidden){await startCamera()}}}catch(e){}},300)});
+window.addEventListener("beforeunload",e=>{if(recorder?.state==="recording"||stopping){e.preventDefault();e.returnValue=""}});
 </script>
 </body>
 </html>
