@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f0f0f;color:#f1f1f1;font-family:Arial,sans-serif}
+header{padding:14px;font-size:22px;font-weight:bold;display:flex;align-items:center;gap:8px}
+.logo{background:#ff0033;color:white;border-radius:6px;padding:3px 8px}
+.settings{margin-left:auto}
+.search{display:flex;gap:6px;padding:10px}
+input{flex:1;min-width:0;background:#181818;color:white;border:1px solid #444;border-radius:24px;padding:12px}
+button{background:#272727;color:white;border:0;border-radius:8px;padding:10px;cursor:pointer}
+iframe{width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:#181818}
+#results{padding:10px 10px 110px}
+.item{display:flex;gap:10px;margin-bottom:15px;cursor:pointer;font-size:14px}
+.item img{width:43%;object-fit:contain;align-self:flex-start;border-radius:8px}
+.channel{color:#aaa;font-size:12px;margin-top:5px}
+#camera{position:fixed;right:8px;bottom:8px;width:80px;z-index:999}
+#preview{display:block;width:80px;height:65px;object-fit:cover;background:#222;border-radius:4px}
+#record{width:100%;font-size:11px;padding:7px 0;margin-bottom:3px;border-radius:4px}
+#record.active{background:#a60000}
+#message{font-size:12px;color:#aaa;padding:8px}
+</style>
+</head>
+<body>
+
+<header>
+<span class="logo">▶</span>
+YouTube
+<button class="settings" onclick="setKey()">⚙</button>
+</header>
+
+<div class="search">
+<input id="query" placeholder="유튜브 검색">
+<button onclick="searchVideos()">검색</button>
+</div>
+
+<iframe id="player"
+title="YouTube Player"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen></iframe>
+
+<div id="message"></div>
+<div id="results"></div>
+
+<div id="camera">
+<button id="record" onclick="toggleRecord()">● 녹화하기</button>
+<video id="preview" autoplay muted playsinline></video>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+let apiKey=localStorage.getItem("youtubeKey")||"";
+let stream=null;
+let pending=null;
+let recorder=null;
+let chunks=[];
+let timer=null;
+let startedAt=0;
+
+function message(text){
+ $("message").textContent=text;
+}
+
+function setKey(){
+ const key=prompt("YouTube API 키 입력",apiKey);
+ if(key!==null){
+  apiKey=key.trim();
+  localStorage.setItem("youtubeKey",apiKey);
+ }
+}
+
+async function searchVideos(){
+ if(!apiKey)setKey();
+ if(!apiKey)return;
+
+ const q=$("query").value.trim();
+ if(!q)return;
+
+ message("검색 중...");
+
+ const params=new URLSearchParams({
+  part:"snippet",
+  type:"video",
+  maxResults:"20",
+  videoEmbeddable:"true",
+  regionCode:"KR",
+  q:q,
+  key:apiKey
+ });
+
+ try{
+  const res=await fetch(
+   "https://www.googleapis.com/youtube/v3/search?"+params
+  );
+  const data=await res.json();
+
+  if(!res.ok)throw new Error(data.error?.message||"검색 실패");
+
+  $("results").replaceChildren();
+
+  for(const item of data.items||[]){
+   const row=document.createElement("div");
+   row.className="item";
+
+   const img=document.createElement("img");
+   img.src=item.snippet.thumbnails.medium.url;
+
+   const info=document.createElement("div");
+
+   const title=document.createElement("div");
+   title.textContent=item.snippet.title;
+
+   const channel=document.createElement("div");
+   channel.className="channel";
+   channel.textContent=item.snippet.channelTitle;
+
+   info.append(title,channel);
+   row.append(img,info);
+
+   row.onclick=()=>{
+    $("player").src=
+     "https://www.youtube.com/embed/"+
+     encodeURIComponent(item.id.videoId)+
+     "?autoplay=1&playsinline=1";
+    window.scrollTo(0,0);
+   };
+
+   $("results").append(row);
+  }
+
+  message("");
+ }catch(e){
+  message(e.message);
+ }
+}
+
+$("query").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchVideos();
+});
+
+async function startCamera(){
+ if(stream?.active)return stream;
+ if(pending)return pending;
+
+ pending=(async()=>{
+  stream=await navigator.mediaDevices.getUserMedia({
+   video:{
+    facingMode:{ideal:"environment"},
+    width:{ideal:1920},
+    height:{ideal:1080},
+    frameRate:{ideal:30}
+   },
+   audio:false
+  });
+
+  $("preview").srcObject=stream;
+  await $("preview").play();
+  return stream;
+ })();
+
+ try{
+  return await pending;
+ }finally{
+  pending=null;
+ }
+}
+
+function saveVideo(blob,ext){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="VIDEO_"+Date.now()+"."+ext;
+ document.body.append(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+async function toggleRecord(){
+ const button=$("record");
+
+ if(recorder?.state==="recording"){
+  button.disabled=true;
+  recorder.stop();
+  return;
+ }
+
+ button.disabled=true;
+
+ try{
+  await startCamera();
+  chunks=[];
+
+  const formats=[
+   "video/mp4",
+   "video/webm;codecs=vp8",
+   "video/webm"
+  ];
+
+  const mime=formats.find(
+   t=>MediaRecorder.isTypeSupported(t)
+  );
+
+  const options={videoBitsPerSecond:8000000};
+  if(mime)options.mimeType=mime;
+
+  recorder=new MediaRecorder(stream,options);
+
+  recorder.ondataavailable=e=>{
+   if(e.data.size)chunks.push(e.data);
+  };
+
+  recorder.onstop=()=>{
+   clearInterval(timer);
+
+   const type=recorder.mimeType||"video/webm";
+   const ext=type.includes("mp4")?"mp4":"webm";
+   const blob=new Blob(chunks,{type:type});
+
+   if(blob.size)saveVideo(blob,ext);
+
+   chunks=[];
+   button.textContent="● 녹화하기";
+   button.classList.remove("active");
+   button.disabled=false;
+  };
+
+  recorder.onerror=()=>{
+   clearInterval(timer);
+   button.disabled=false;
+   button.classList.remove("active");
+   button.textContent="● 녹화하기";
+   message("녹화 오류");
+  };
+
+  recorder.start(1000);
+  startedAt=Date.now();
+
+  button.classList.add("active");
+  button.textContent="■ 종료 00:00";
+
+  timer=setInterval(()=>{
+   const s=Math.floor((Date.now()-startedAt)/1000);
+   const m=String(Math.floor(s/60)).padStart(2,"0");
+   const sec=String(s%60).padStart(2,"0");
+   button.textContent="■ 종료 "+m+":"+sec;
+  },1000);
+
+  message("");
+ }catch(e){
+  message("카메라 오류: "+e.message);
+ }finally{
+  button.disabled=false;
+ }
+}
+
+window.addEventListener("load",()=>{
+ startCamera().catch(()=>{
+  message("카메라 권한을 허용해주세요.");
+ });
+});
+
+window.addEventListener("beforeunload",e=>{
+ if(recorder?.state==="recording"){
+  e.preventDefault();
+  e.returnValue="";
+ }
+});
+</script>
+</body>
+</html>
