@@ -5,51 +5,233 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Video Studio</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0f0f0f;color:#f1f1f1;font-family:Arial,sans-serif}
-header{padding:14px;font-size:22px;font-weight:bold;display:flex;align-items:center;gap:8px}
-.logo{background:#ff0033;color:white;border-radius:6px;padding:3px 8px}
+
+body{
+ margin:0;
+ background:#0f0f0f;
+ color:#f1f1f1;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:14px;
+ font-size:22px;
+ font-weight:bold;
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+
+.logo{
+ background:#ff0033;
+ color:white;
+ border-radius:6px;
+ padding:3px 8px;
+}
+
 .settings{margin-left:auto}
-.search{display:flex;gap:6px;padding:10px}
-input{flex:1;min-width:0;background:#181818;color:white;border:1px solid #444;border-radius:24px;padding:12px}
-button{background:#272727;color:white;border:0;border-radius:8px;padding:10px;cursor:pointer}
-iframe{width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:#181818}
-#results{padding:10px 10px 110px}
-.item{display:flex;gap:10px;margin-bottom:15px;cursor:pointer;font-size:14px}
-.item img{width:43%;object-fit:contain;align-self:flex-start;border-radius:8px}
-.channel{color:#aaa;font-size:12px;margin-top:5px}
-#camera{position:fixed;right:8px;bottom:8px;width:80px;z-index:999}
-#preview{display:block;width:80px;height:65px;object-fit:cover;background:#222;border-radius:4px}
-#record{width:100%;font-size:11px;padding:7px 0;margin-bottom:3px;border-radius:4px}
-#record.active{background:#a60000}
-#message{font-size:12px;color:#aaa;padding:8px}
+
+.search{
+ display:flex;
+ gap:6px;
+ padding:10px;
+}
+
+input{
+ flex:1;
+ min-width:0;
+ background:#181818;
+ color:white;
+ border:1px solid #444;
+ border-radius:24px;
+ padding:12px;
+ font-size:16px;
+}
+
+button{
+ background:#272727;
+ color:white;
+ border:0;
+ border-radius:8px;
+ padding:10px;
+ cursor:pointer;
+}
+
+iframe{
+ width:100%;
+ aspect-ratio:16/9;
+ min-height:200px;
+ border:0;
+ background:#181818;
+}
+
+#player:not([src]){
+ display:none;
+}
+
+#results{
+ padding:10px 10px 110px;
+}
+
+.item{
+ display:flex;
+ gap:10px;
+ margin-bottom:15px;
+ cursor:pointer;
+ font-size:14px;
+}
+
+.item img{
+ width:43%;
+ object-fit:contain;
+ align-self:flex-start;
+ border-radius:8px;
+}
+
+.channel{
+ color:#aaa;
+ font-size:12px;
+ margin-top:5px;
+}
+
+#camera{
+ position:fixed;
+ right:5px;
+ bottom:calc(5px + env(safe-area-inset-bottom,0px));
+ width:55px;
+ z-index:999;
+}
+
+#cameraControls{
+ display:flex;
+ gap:2px;
+ width:55px;
+ margin-bottom:2px;
+}
+
+.cameraButton{
+ flex:1;
+ min-width:0;
+ height:23px;
+ padding:0;
+ border-radius:3px;
+ background:#252525;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.cameraButton svg{
+ width:15px;
+ height:15px;
+}
+
+#preview{
+ display:block;
+ width:55px;
+ height:42px;
+ object-fit:cover;
+ background:#222;
+ border-radius:3px;
+}
+
+#camera.hidden #preview,
+#camera.hidden #record{
+ display:none;
+}
+
+#camera.hidden #hide{
+ flex:none;
+ width:26px;
+ margin-left:auto;
+}
+
+#record.active{
+ background:#402020;
+}
+
+#message{
+ font-size:12px;
+ color:#aaa;
+ padding:8px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<span class="logo">▶</span>
-YouTube
-<button class="settings" onclick="setKey()">⚙</button>
+ <span class="logo">▶</span>
+ YouTube
+ <button class="settings" onclick="setKey()">⚙</button>
 </header>
 
 <div class="search">
-<input id="query" placeholder="유튜브 검색">
-<button onclick="searchVideos()">검색</button>
+ <input id="query" placeholder="유튜브 검색">
+ <button onclick="searchVideos()">검색</button>
 </div>
 
 <iframe id="player"
-title="YouTube Player"
-allow="autoplay; encrypted-media; picture-in-picture"
-allowfullscreen></iframe>
+ title="YouTube Player"
+ allow="autoplay; encrypted-media; picture-in-picture"
+ allowfullscreen>
+</iframe>
 
 <div id="message"></div>
 <div id="results"></div>
 
 <div id="camera">
-<button id="record" onclick="toggleRecord()">● 녹화하기</button>
-<video id="preview" autoplay muted playsinline></video>
+
+ <div id="cameraControls">
+
+  <button id="hide"
+   class="cameraButton"
+   aria-label="카메라 숨기기"
+   onclick="toggleCamera()">
+
+   <svg viewBox="0 0 24 24"
+    fill="none"
+    stroke="#aaa"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+    <circle cx="12" cy="12" r="3"/>
+    <path id="eyeSlash" d="M3 3L21 21" style="display:none"/>
+
+   </svg>
+  </button>
+
+  <button id="record"
+   class="cameraButton"
+   aria-label="녹화 시작"
+   onclick="toggleRecord()">
+
+   <svg viewBox="0 0 20 20">
+    <circle id="recordCircle"
+     cx="10" cy="10" r="7"
+     fill="#ff3030"/>
+
+    <rect id="recordSquare"
+     x="4" y="4" width="12" height="12"
+     rx="1" fill="#ff3030"
+     style="display:none"/>
+   </svg>
+
+  </button>
+
+ </div>
+
+ <video id="preview"
+  autoplay
+  muted
+  playsinline>
+ </video>
+
 </div>
 
 <script>
@@ -60,8 +242,10 @@ let stream=null;
 let pending=null;
 let recorder=null;
 let chunks=[];
-let timer=null;
-let startedAt=0;
+let hidden=false;
+let busy=false;
+let stopPending=null;
+let finishStop=null;
 
 function message(text){
  $("message").textContent=text;
@@ -69,6 +253,7 @@ function message(text){
 
 function setKey(){
  const key=prompt("YouTube API 키 입력",apiKey);
+
  if(key!==null){
   apiKey=key.trim();
   localStorage.setItem("youtubeKey",apiKey);
@@ -76,11 +261,12 @@ function setKey(){
 }
 
 async function searchVideos(){
- if(!apiKey)setKey();
- if(!apiKey)return;
 
  const q=$("query").value.trim();
  if(!q)return;
+
+ if(!apiKey)setKey();
+ if(!apiKey)return;
 
  message("검색 중...");
 
@@ -95,21 +281,27 @@ async function searchVideos(){
  });
 
  try{
+
   const res=await fetch(
    "https://www.googleapis.com/youtube/v3/search?"+params
   );
+
   const data=await res.json();
 
-  if(!res.ok)throw new Error(data.error?.message||"검색 실패");
+  if(!res.ok){
+   throw new Error(data.error?.message||"검색 실패");
+  }
 
   $("results").replaceChildren();
 
   for(const item of data.items||[]){
+
    const row=document.createElement("div");
    row.className="item";
 
    const img=document.createElement("img");
    img.src=item.snippet.thumbnails.medium.url;
+   img.loading="lazy";
 
    const info=document.createElement("div");
 
@@ -124,10 +316,12 @@ async function searchVideos(){
    row.append(img,info);
 
    row.onclick=()=>{
+
     $("player").src=
      "https://www.youtube.com/embed/"+
      encodeURIComponent(item.id.videoId)+
      "?autoplay=1&playsinline=1";
+
     window.scrollTo(0,0);
    };
 
@@ -135,33 +329,60 @@ async function searchVideos(){
   }
 
   message("");
+
  }catch(e){
   message(e.message);
  }
 }
 
 $("query").addEventListener("keydown",e=>{
- if(e.key==="Enter")searchVideos();
+ if(e.key==="Enter"){
+  searchVideos();
+ }
 });
 
 async function startCamera(){
+
+ if(hidden)return null;
  if(stream?.active)return stream;
  if(pending)return pending;
 
  pending=(async()=>{
-  stream=await navigator.mediaDevices.getUserMedia({
-   video:{
-    facingMode:{ideal:"environment"},
-    width:{ideal:1920},
-    height:{ideal:1080},
-    frameRate:{ideal:30}
-   },
-   audio:false
-  });
 
-  $("preview").srcObject=stream;
-  await $("preview").play();
+  if(!navigator.mediaDevices?.getUserMedia){
+   throw new Error("HTTPS 접속이 필요합니다.");
+  }
+
+  const newStream=
+   await navigator.mediaDevices.getUserMedia({
+
+    video:{
+     facingMode:{ideal:"environment"},
+     width:{ideal:1920},
+     height:{ideal:1080},
+     frameRate:{ideal:30}
+    },
+
+    audio:false
+
+   });
+
+  if(hidden){
+   newStream.getTracks().forEach(t=>t.stop());
+   return null;
+  }
+
+  stream=newStream;
+
+  const preview=$("preview");
+
+  preview.muted=true;
+  preview.srcObject=stream;
+
+  preview.play().catch(()=>{});
+
   return stream;
+
  })();
 
  try{
@@ -171,30 +392,140 @@ async function startCamera(){
  }
 }
 
+function stopCamera(){
+
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+ }
+
+ stream=null;
+ $("preview").srcObject=null;
+}
+
+async function toggleCamera(){
+
+ if(busy)return;
+ busy=true;
+
+ try{
+
+  hidden=!hidden;
+
+  $("camera").classList.toggle("hidden",hidden);
+
+  $("eyeSlash").style.display=
+   hidden?"block":"none";
+
+  $("hide").setAttribute(
+   "aria-label",
+   hidden?"카메라 보이기":"카메라 숨기기"
+  );
+
+  if(hidden){
+
+   await stopRecording();
+   stopCamera();
+
+  }else{
+
+   await startCamera();
+
+  }
+
+ }catch(e){
+  message("카메라 오류: "+e.message);
+ }finally{
+  busy=false;
+ }
+}
+
 function saveVideo(blob,ext){
+
  const url=URL.createObjectURL(blob);
+
  const a=document.createElement("a");
+
  a.href=url;
  a.download="VIDEO_"+Date.now()+"."+ext;
+
  document.body.append(a);
+
  a.click();
  a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),30000);
+
+ setTimeout(()=>{
+  URL.revokeObjectURL(url);
+ },30000);
+}
+
+function updateRecordUI(active){
+
+ $("recordCircle").style.display=
+  active?"none":"block";
+
+ $("recordSquare").style.display=
+  active?"block":"none";
+
+ $("record").classList.toggle("active",active);
+
+ $("record").setAttribute(
+  "aria-label",
+  active?"녹화 종료":"녹화 시작"
+ );
+}
+
+function stopRecording(){
+
+ if(stopPending)return stopPending;
+
+ if(!recorder||recorder.state==="inactive"){
+  return Promise.resolve();
+ }
+
+ stopPending=new Promise(resolve=>{
+  finishStop=resolve;
+ });
+
+ const result=stopPending;
+
+ try{
+  recorder.stop();
+ }catch(e){
+  completeStop();
+ }
+
+ return result;
+}
+
+function completeStop(){
+
+ updateRecordUI(false);
+
+ const resolve=finishStop;
+
+ finishStop=null;
+ stopPending=null;
+
+ if(resolve)resolve();
 }
 
 async function toggleRecord(){
- const button=$("record");
 
- if(recorder?.state==="recording"){
-  button.disabled=true;
-  recorder.stop();
-  return;
- }
+ if(busy||hidden)return;
 
- button.disabled=true;
+ busy=true;
 
  try{
-  await startCamera();
+
+  if(recorder?.state==="recording"){
+   await stopRecording();
+   return;
+  }
+
+  const activeStream=await startCamera();
+
+  if(!activeStream)return;
+
   chunks=[];
 
   const formats=[
@@ -207,71 +538,109 @@ async function toggleRecord(){
    t=>MediaRecorder.isTypeSupported(t)
   );
 
-  const options={videoBitsPerSecond:8000000};
-  if(mime)options.mimeType=mime;
-
-  recorder=new MediaRecorder(stream,options);
-
-  recorder.ondataavailable=e=>{
-   if(e.data.size)chunks.push(e.data);
+  const options={
+   videoBitsPerSecond:8000000
   };
 
-  recorder.onstop=()=>{
-   clearInterval(timer);
+  if(mime){
+   options.mimeType=mime;
+  }
 
-   const type=recorder.mimeType||"video/webm";
-   const ext=type.includes("mp4")?"mp4":"webm";
-   const blob=new Blob(chunks,{type:type});
+  recorder=new MediaRecorder(
+   activeStream,
+   options
+  );
 
-   if(blob.size)saveVideo(blob,ext);
+  const currentRecorder=recorder;
 
-   chunks=[];
-   button.textContent="● 녹화하기";
-   button.classList.remove("active");
-   button.disabled=false;
+  currentRecorder.ondataavailable=e=>{
+
+   if(e.data.size){
+    chunks.push(e.data);
+   }
+
   };
 
-  recorder.onerror=()=>{
-   clearInterval(timer);
-   button.disabled=false;
-   button.classList.remove("active");
-   button.textContent="● 녹화하기";
+  currentRecorder.onstop=()=>{
+
+   try{
+
+    const type=
+     currentRecorder.mimeType||"video/webm";
+
+    const ext=
+     type.includes("mp4")?"mp4":"webm";
+
+    const blob=new Blob(
+     chunks,
+     {type:type}
+    );
+
+    if(blob.size){
+     saveVideo(blob,ext);
+    }
+
+   }finally{
+
+    chunks=[];
+    completeStop();
+
+   }
+  };
+
+  currentRecorder.onerror=()=>{
+
    message("녹화 오류");
+   completeStop();
+
   };
 
-  recorder.start(1000);
-  startedAt=Date.now();
+  currentRecorder.start(1000);
 
-  button.classList.add("active");
-  button.textContent="■ 종료 00:00";
-
-  timer=setInterval(()=>{
-   const s=Math.floor((Date.now()-startedAt)/1000);
-   const m=String(Math.floor(s/60)).padStart(2,"0");
-   const sec=String(s%60).padStart(2,"0");
-   button.textContent="■ 종료 "+m+":"+sec;
-  },1000);
-
+  updateRecordUI(true);
   message("");
+
  }catch(e){
+
+  updateRecordUI(false);
   message("카메라 오류: "+e.message);
+
  }finally{
-  button.disabled=false;
+
+  busy=false;
+
  }
 }
 
 window.addEventListener("load",()=>{
- startCamera().catch(()=>{
-  message("카메라 권한을 허용해주세요.");
- });
+
+ setTimeout(()=>{
+
+  if(!hidden){
+
+   startCamera().catch(()=>{
+
+    message("카메라 권한을 허용해주세요.");
+
+   });
+
+  }
+
+ },300);
+
 });
 
 window.addEventListener("beforeunload",e=>{
+
  if(recorder?.state==="recording"){
+
   e.preventDefault();
   e.returnValue="";
+
  }
+
 });
+
 </script>
 </body>
 </html>
